@@ -1,0 +1,251 @@
+/* RESET e BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Rye', cursive;
+  background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #CD853F 100%);
+  color: #2F1B14;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  line-height: 1.4;
+  animation: fadeIn 1s ease forwards;
+  overflow-x: hidden; /* importante pra animação da bola de feno */
+}
+
+header {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+  margin-bottom: 1rem;
+  border-bottom: 3px solid #8B4513;
+  padding-bottom: 1rem;
+  animation: slideUp 1s ease forwards;
+}
+
+header h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 3rem;
+  color: #FFD700;
+  text-shadow:
+    1px 1px 0 #654321,
+    2px 2px 0 #A0522D;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: slideUp 1s ease forwards;
+}
+
+header p {
+  font-size: 1.2rem;
+  color: #F5DEB3;
+  font-weight: 700;
+  max-width: 700px;
+  margin: 0 auto;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+  animation: fadeIn 1.5s ease forwards;
+}
+
+/* Bola de feno animada */
+#hayball {
+  position: fixed;
+  top: 80px;
+  right: -80px;
+  width: 70px;
+  height: 70px;
+  background: url('https://i.imgur.com/JtWoyV0.png') no-repeat center/contain;
+  animation: hayRoll 15s linear infinite;
+  pointer-events: none; /* não atrapalha cliques */
+  z-index: 1000;
+  background-color: transparent; /* garante fundo transparente */
+}
+
+/* Animação bola de feno rolando */
+#bola-feno {
+  position: fixed;
+  top: 50%;
+  left: -60px;
+  width: 60px;
+  height: 60px;
+  animation: moveBolaFeno 10s linear infinite;
+  z-index: 1000;
+}
+
+@keyframes moveBolaFeno {
+  0% {
+    left: -60px;
+  }
+  100% {
+    left: 100vw;
+  }
+}
+
+
+
+/* SEÇÃO PONTOS TURÍSTICOS */
+section#pontos {
+  width: 100%;
+  max-width: 1200px;
+  margin: 2rem 0;
+  background: linear-gradient(145deg, #F5DEB3, #DEB887);
+  border-radius: 12px;
+  box-shadow: 0 6px 10px rgba(139,69,19,0.5);
+  padding: 2rem;
+  animation: fadeIn 1.2s ease forwards;
+}
+
+section#pontos h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 2.5rem;
+  color: #8B4513;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* CARDS */
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.card {
+  background: linear-gradient(145deg, #FFD700, #FFA500);
+  border-radius: 10px;
+  width: 280px;
+  box-shadow: 3px 3px 6px rgba(160, 82, 45, 0.8);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 0.8s ease forwards;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.9);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 3px solid #8B4513;
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card-content {
+  padding: 1rem;
+  color: #2F1B14;
+}
+
+.card-content h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.card-content h4 {
+  font-family: 'Rye', cursive;
+  font-size: 1.1rem;
+  color: #654321;
+  margin-bottom: 0.7rem;
+  font-weight: 700;
+}
+
+.card-content p {
+  font-size: 0.95rem;
+}
+
+/* MAPA */
+#map {
+  width: 100%;
+  max-width: 1200px;
+  height: 450px;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(139,69,19,0.7);
+  margin-bottom: 3rem;
+  border: 4px solid #8B4513;
+  opacity: 0;
+  animation: zoomIn 1.3s ease forwards;
+  animation-delay: 1.2s;
+  animation-fill-mode: forwards;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  font-family: 'Rye', cursive;
+  color: #FFD700;
+  margin-bottom: 1rem;
+  text-shadow: 1px 1px 2px #654321;
+  opacity: 0;
+  animation: fadeIn 2s ease forwards;
+  animation-delay: 1.5s;
+  animation-fill-mode: forwards;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+  .card-container {
+    justify-content: center;
+  }
+  .card {
+    width: 45%;
+  }
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2.2rem;
+  }
+  section#pontos h2 {
+    font-size: 2rem;
+  }
+  .card {
+    width: 100%;
+  }
+  #map {
+    height: 350px;
+  }
+}
+
+/* ANIMAÇÕES */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
